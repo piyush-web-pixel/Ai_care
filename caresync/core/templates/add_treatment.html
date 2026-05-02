@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Treatment</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #90caf9, #64b5f6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card {
+  background:rgb(217, 242, 251);
+    padding: 30px;
+    width: 380px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: 0.3s ease;
+  }
+
+  /* 🔥 Hover effect */
+  .card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .patient-id {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+  }
+
+  textarea {
+    resize: none;
+    height: 80px;
+  }
+
+  input:focus, textarea:focus {
+    border-color: #64b5f6;
+    box-shadow: 0 0 5px rgba(100, 181, 246, 0.7);
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #42a5f5, #1e88e5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #1e88e5, #1565c0);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>🩺 Add Treatment</h2>
+  <div class="patient-id">Patient ID: {{ patient.patient_id }}</div>
+
+  <form method="POST">
+    {% csrf_token %}
+    
+    <input name="disease" placeholder="Enter disease name">
+    
+    <textarea name="notes" placeholder="Add treatment notes..."></textarea>
+
+    <button>Next → Add Medicines</button>
+  </form>
+</div>
+
+</body>
+</html>

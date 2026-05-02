@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #185a9d;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            background: #43cea2;
+            padding: 8px 15px;
+            border-radius: 6px;
+        }
+
+        .navbar a:hover {
+            background: #2bbf91;
+        }
+
+        /* Container */
+        .container {
+            padding: 30px;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Button */
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #43cea2;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #2bbf91;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            background: #f0f4f8;
+        }
+
+        .action-btn {
+            background: #185a9d;
+            padding: 6px 10px;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .action-btn:hover {
+            background: #0f3c6e;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+
+
+
+
+
+        }
+
+
+
+
+        .logout-btn {
+    background: #ff4d4d;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-btn:hover {
+    background: #e63939;
+}
+
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>Doctor Dashboard</h2>
+
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <a href="/doctor/patient/">+ Add / Search Patient</a>
+
+        <!-- Logout Button -->
+        <form action="/logout/" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+
+
+
+<div class="container">
+
+    <!-- Patients Section -->
+    <div class="card">
+        <h3>Patients List</h3>
+
+        {% if patients %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in patients %}
+                <tr>
+                    <td>{{ p.patient_id }}</td>
+                    <td>
+                        <a class="action-btn" href="/doctor/add-treatment/{{ p.patient_id }}/">
+                            Add Treatment
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <div class="empty">No patients found.</div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

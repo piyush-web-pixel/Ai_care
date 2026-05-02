@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medicine Form</title>
+
+  <style>
+body {
+  font-family: Arial, sans-serif;
+  background: #90caf9;   /* stronger light blue (less transparent look) */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+    .form-container {
+      background:rgb(217, 242, 251);
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+       transition: all 0.3s ease;
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+
+/* 🔥 HOVER EFFECT */
+.form-container:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #74ebd5;
+      box-shadow: 0 0 5px rgba(116, 235, 213, 0.7);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #5a67d8, #6b46c1);
+    }
+
+    label {
+      float: left;
+      font-size: 14px;
+      color: #555;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-container">
+  <h2>💊 Add Medicine</h2>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <label>Medicine Name</label>
+    <input name="name" placeholder="Enter medicine name">
+
+    <label>Dosage</label>
+    <input name="dosage" placeholder="e.g. 500mg">
+
+    <label>Time of Day</label>
+    <select name="time_of_day">
+      <option value="Morning">🌅 Morning</option>
+      <option value="Afternoon">☀️ Afternoon</option>
+      <option value="Night">🌙 Night</option>
+    </select>
+
+    <label>Exact Time</label>
+    <input type="time" name="time">
+
+    <label>Priority</label>
+    <select name="priority">
+      <option>🟢 Low</option>
+      <option>🟡 Medium</option>
+      <option>🔴 High</option>
+    </select>
+
+    <button>Add Medicine</button>
+  </form>
+</div>
+
+</body>
+</html>
